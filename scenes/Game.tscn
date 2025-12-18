@@ -1,25 +1,16 @@
 [gd_scene load_steps=3 format=3 uid="uid://djciv8p7fwdgw"]
 
 [ext_resource type="PackedScene" uid="uid://bv8t8ohdropop" path="res://scenes/player.tscn" id="1_ibkli"]
-
-[sub_resource type="GDScript" id="GDScript_ibkli"]
-script/source = "extends Node2D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	print(\"Player position:\", position)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
-"
+[ext_resource type="PackedScene" uid="uid://q1vdoete0xxj" path="res://scenes/player_2.tscn" id="2_qbsmt"]
 
 [node name="Game" type="Node2D"]
 
+[node name="Player" parent="." instance=ExtResource("1_ibkli")]
+position = Vector2(-78, 4)
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(-1, -2)
+zoom = Vector2(4, 4)
 
-[node name="Player" parent="." instance=ExtResource("1_ibkli")]
-position = Vector2(30, 64)
-script = SubResource("GDScript_ibkli")
+[node name="Player2" parent="." instance=ExtResource("2_qbsmt")]
+position = Vector2(46, -21)
